@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crossover Event - Cinematic Warmth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=EB+Garamond:ital,wght@0,400;0,600;1,600&family=Lato:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #1a1410;
+            color: #fef3c7;
+            line-height: 1.6;
+        }
+
+        /* Subtle texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' seed='2' /%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            padding: 56px;
+            border-bottom: 2px solid #8b6f47;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, #1a1410 0%, #2a2218 100%);
+            animation: fadeIn 0.6s ease;
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 56px;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            animation: slideDown 0.4s ease;
+            color: #fef3c7;
+            background: linear-gradient(135deg, #d4af37 0%, #f59e0b 50%, #b87333 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title-underline {
+            height: 3px;
+            width: 120px;
+            background: linear-gradient(90deg, #d4af37, #f59e0b, #b87333);
+            margin-bottom: 16px;
+            animation: drawLine 0.6s ease 0.2s both;
+        }
+
+        @keyframes drawLine {
+            from { width: 0; }
+            to { width: 120px; }
+        }
+
+        .subtitle {
+            color: #ddd6c4;
+            font-size: 16px;
+            font-family: 'EB Garamond', serif;
+            font-style: italic;
+            font-weight: 400;
+            animation: slideDown 0.5s ease 0.1s both;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 56px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .search-section {
+            margin-bottom: 48px;
+            animation: fadeIn 0.6s ease 0.2s both;
+        }
+
+        .section-title {
+            font-family: 'EB Garamond', serif;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #fef3c7;
+            letter-spacing: 0.02em;
+            border-bottom: 2px solid #8b6f47;
+            padding-bottom: 12px;
+        }
+
+        .search-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 24px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: #a89f8f;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .project-display {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 16px;
+            background: linear-gradient(135deg, #2a2218 0%, #3d342a 100%);
+            border: 1px solid #8b6f47;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        .project-poster {
+            width: 80px;
+            height: 120px;
+            background: linear-gradient(135deg, #3d342a 0%, #5a504a 100%);
+            border: 1px solid #8b6f47;
+            border-radius: 2px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .project-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-info {
+            flex: 1;
+        }
+
+        .project-title {
+            font-family: 'EB Garamond', serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fef3c7;
+            margin-bottom: 4px;
+        }
+
+        .project-type {
+            font-size: 12px;
+            color: #a89f8f;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .project-year {
+            font-size: 13px;
+            color: #ddd6c4;
+        }
+
+        input[type="text"] {
+            background-color: #2a2218;
+            border: 2px solid #8b6f47;
+            border-radius: 3px;
+            padding: 12px 14px;
+            font-family: 'Lato', sans-serif;
+            font-size: 16px;
+            color: #fef3c7;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]::placeholder {
+            color: #a89f8f;
+            font-style: italic;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3), inset 0 0 12px rgba(212, 175, 55, 0.05);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            border: none;
+            border-radius: 3px;
+            padding: 12px 28px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37 0%, #f59e0b 100%);
+            color: #1a1410;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+            transform: scale(1.04);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid #8b6f47;
+            color: #d4af37;
+        }
+
+        .btn-secondary:hover {
+            border-color: #f59e0b;
+            color: #f59e0b;
+            transform: scale(1.02);
+        }
+
+        .results-section {
+            animation: fadeIn 0.6s ease 0.3s both;
+        }
+
+        .results-category {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            font-family: 'EB Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #fef3c7;
+            letter-spacing: 0.02em;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #8b6f47;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-icon {
+            font-size: 24px;
+            color: #d4af37;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #2a2218 0%, #3d342a 100%);
+            border: 1px solid #3d342a;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            transition: all 0.25s ease;
+            animation: slideUp 0.5s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .result-card:hover {
+            border-color: #8b6f47;
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.15);
+            transform: scale(1.02);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #3d342a 0%, #5a504a 100%);
+            object-fit: cover;
+            border-bottom: 2px solid #8b6f47;
+        }
+
+        .card-content {
+            padding: 16px;
+        }
+
+        .person-name {
+            font-family: 'EB Garamond', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #fef3c7;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        .role-info {
+            font-size: 13px;
+            color: #ddd6c4;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .role-label {
+            color: #a89f8f;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            font-family: 'Lato', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 2px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-top: 12px;
+            color: #1a1410;
+        }
+
+        .badge.cast {
+            background-color: #d4af37;
+        }
+
+        .badge.crew {
+            background-color: #f59e0b;
+        }
+
+        .badge.director {
+            background-color: #b87333;
+        }
+
+        .badge.writer {
+            background-color: #a85230;
+        }
+
+        .film-strip {
+            display: flex;
+            gap: 3px;
+            margin: 20px 0;
+            opacity: 0.6;
+        }
+
+        .film-strip-segment {
+            width: 6px;
+            height: 4px;
+            background-color: #8b6f47;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 48px;
+            height: 48px;
+            border: 3px solid #8b6f47;
+            border-top-color: #d4af37;
+            border-radius: 50%;
+            animation: spin 2.5s ease-in-out infinite;
+            margin: 24px 0;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: #a89f8f;
+            font-size: 16px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 56px;
+            border-top: 2px solid #8b6f47;
+            color: #a89f8f;
+            font-size: 12px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .search-row {
+                grid-template-columns: 1fr;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container, header {
+                padding: 28px;
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="title-underline"></div>
+        <h1>Crossover Event</h1>
+        <p class="subtitle">Discover shared cast and crew between your favorite films and television</p>
+    </header>
+
+    <div class="container">
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="section-title">Find Connections</div>
+
+            <div class="search-row">
+                <div class="input-group">
+                    <label class="input-label">Project A</label>
+                    <input type="text" placeholder="Search movie or TV show...">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Project B</label>
+                    <input type="text" placeholder="Search movie or TV show...">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-primary">Compare</button>
+                <button class="btn-secondary">Clear</button>
+            </div>
+
+            <!-- Selected Projects Display -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px;">
+                <div class="project-display">
+                    <div class="project-poster">
+                        <img src="https://images.unsplash.com/photo-1489599849228-8e929c266ad0?w=200&h=300&fit=crop" alt="Lost">
+                    </div>
+                    <div class="project-info">
+                        <div class="project-title">Lost</div>
+                        <div class="project-type">Television Series</div>
+                        <div class="project-year">2004-2010 • 6 Seasons</div>
+                    </div>
+                </div>
+
+                <div class="project-display">
+                    <div class="project-poster">
+                        <img src="https://images.unsplash.com/photo-1506985925849-2bc67b385f1d?w=200&h=300&fit=crop" alt="The Leftovers">
+                    </div>
+                    <div class="project-info">
+                        <div class="project-title">The Leftovers</div>
+                        <div class="project-type">Television Series</div>
+                        <div class="project-year">2014-2017 • 3 Seasons</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Film strip divider -->
+        <div class="film-strip">
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section">
+            <div class="section-title">✦ Shared Cast & Crew</div>
+
+            <!-- Results Category: Cast -->
+            <div class="results-category">
+                <div class="category-title">
+                    <span class="category-icon">★</span>
+                    Cast Members
+                </div>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=300&fit=crop" alt="Dominic Monaghan" class="card-image">
+                        <div class="card-content">
+                            <div class="person-name">Dominic Monaghan</div>
+                            <div class="role-info">
+                                <strong>Lost:</strong> Charlie Pace<br>
+                                <strong>The Leftovers:</strong> Kevin Garvey
+                            </div>
+                            <div class="role-label">2004-2022 (18 years)</div>
+                            <div class="badge cast">Cast</div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=300&fit=crop" alt="Evangeline Lilly" class="card-image">
+                        <div class="card-content">
+                            <div class="person-name">Evangeline Lilly</div>
+                            <div class="role-info">
+                                <strong>Lost:</strong> Kate Austen<br>
+                                <strong>The Leftovers:</strong> Nora Durst
+                            </div>
+                            <div class="role-label">2004-2014 (10 years)</div>
+                            <div class="badge cast">Cast</div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=300&fit=crop" alt="Michael Emerson" class="card-image">
+                        <div class="card-content">
+                            <div class="person-name">Michael Emerson</div>
+                            <div class="role-info">
+                                <strong>Lost:</strong> Benjamin Linus<br>
+                                <strong>The Leftovers:</strong> Mayor Mitch Danner
+                            </div>
+                            <div class="role-label">2006-2017 (11 years)</div>
+                            <div class="badge cast">Cast</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Category: Crew -->
+            <div class="results-category">
+                <div class="category-title">
+                    <span class="category-icon">◆</span>
+                    Production & Crew
+                </div>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <img src="https://images.unsplash.com/photo-1502823692622-405cd6f3f5d0?w=200&h=300&fit=crop" alt="Damon Lindelof" class="card-image">
+                        <div class="card-content">
+                            <div class="person-name">Damon Lindelof</div>
+                            <div class="role-info">
+                                <strong>Lost:</strong> Creator, Executive Producer<br>
+                                <strong>The Leftovers:</strong> Creator, Executive Producer
+                            </div>
+                            <div class="role-label">Both series</div>
+                            <div class="badge director">Creator</div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=200&h=300&fit=crop" alt="Jeffrey Reiner" class="card-image">
+                        <div class="card-content">
+                            <div class="person-name">Jeffrey Reiner</div>
+                            <div class="role-info">
+                                <strong>Lost:</strong> Director<br>
+                                <strong>The Leftovers:</strong> Director
+                            </div>
+                            <div class="role-label">Multiple episodes</div>
+                            <div class="badge director">Director</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Film strip divider -->
+        <div class="film-strip" style="margin-top: 48px;">
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+            <div class="film-strip-segment"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Powered by The Movie Database (TMDB) API • A Cinematic Experience</p>
+    </footer>
+</body>
+</html>

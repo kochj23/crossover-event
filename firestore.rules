@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow anyone to read cache collections
+    match /media_cache/{document=**} {
+      allow read;
+    }
+
+    match /media_credits_cache/{document=**} {
+      allow read;
+    }
+
+    // Allow anyone to read comparisons
+    match /comparisons/{document=**} {
+      allow read;
+      // Cloud Functions write (via admin SDK)
+    }
+  }
+}

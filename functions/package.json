@@ -1,0 +1,27 @@
+{
+  "name": "crossover-event-functions",
+  "description": "Cloud Functions for Crossover Event",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "scripts": {
+    "serve": "firebase emulators:start --only functions",
+    "shell": "firebase functions:shell",
+    "deploy": "firebase deploy --only functions",
+    "test": "vitest",
+    "test:watch": "vitest --watch"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "firebase-admin": "^12.0.0",
+    "firebase-functions": "^5.0.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "vitest": "^2.0.0"
+  }
+}

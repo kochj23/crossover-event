@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crossover Event - Neon Cyberpunk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #0a0e27;
+            color: #f0f4ff;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated scan lines background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 247, 0, 0.02),
+                rgba(0, 247, 0, 0.02) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        header {
+            padding: 64px;
+            border-bottom: 2px solid #00f7ff;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 20px rgba(0, 247, 255, 0.3);
+            animation: fadeIn 0.6s ease;
+        }
+
+        h1 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            animation: slideDown 0.4s ease;
+            color: #00f7ff;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+
+        .subtitle {
+            color: #b0c4ff;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            animation: slideDown 0.5s ease 0.1s both;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 64px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .search-section {
+            margin-bottom: 48px;
+            animation: fadeIn 0.6s ease 0.2s both;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #d946ef;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(217, 70, 239, 0.4);
+        }
+
+        .search-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: #6b8cff;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        input[type="text"] {
+            background-color: #1a1a3e;
+            border: 2px solid;
+            border-image: linear-gradient(90deg, #00f7ff, #ff006e) 1;
+            border-radius: 0;
+            padding: 14px 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            color: #f0f4ff;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]::placeholder {
+            color: #6b8cff;
+            font-style: italic;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            box-shadow: 0 0 20px rgba(0, 247, 255, 0.6), inset 0 0 20px rgba(0, 247, 255, 0.1);
+            border-image: linear-gradient(90deg, #00f7ff, #00f7ff) 1;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            border: none;
+            border-radius: 0;
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #00f7ff, #ff006e);
+            color: #0a0e27;
+            box-shadow: 0 0 20px rgba(0, 247, 255, 0.5);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 30px rgba(0, 247, 255, 0.8), 0 0 20px rgba(255, 0, 110, 0.6);
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid #d946ef;
+            color: #d946ef;
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 0 15px rgba(217, 70, 239, 0.6);
+            transform: scale(1.02);
+        }
+
+        .results-section {
+            animation: fadeIn 0.6s ease 0.3s both;
+        }
+
+        .results-category {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #00f7ff;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #00f7ff;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.4);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .result-card {
+            background-color: #1a1a3e;
+            border: 1px solid #00f7ff;
+            border-radius: 0;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 247, 255, 0.2);
+            transition: all 0.25s ease;
+            animation: slideUp 0.5s ease;
+            position: relative;
+            background: linear-gradient(135deg, #1a1a3e 0%, #2a1a4e 100%);
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 247, 0, 0.03),
+                rgba(0, 247, 0, 0.03) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            border-radius: 0;
+            pointer-events: none;
+        }
+
+        .result-card:hover {
+            border-color: #00f7ff;
+            box-shadow: 0 0 30px rgba(0, 247, 255, 0.5);
+            transform: scale(1.02);
+        }
+
+        .person-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #f0f4ff;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .role-info {
+            font-size: 14px;
+            color: #b0c4ff;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .role-label {
+            color: #6b8cff;
+            font-size: 12px;
+            margin-top: 8px;
+            letter-spacing: 0.05em;
+        }
+
+        .badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 0;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 12px;
+            border: 1px solid;
+            background-color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge.cast {
+            border-color: #00f7ff;
+            color: #00f7ff;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.6);
+        }
+
+        .badge.crew {
+            border-color: #d946ef;
+            color: #d946ef;
+            text-shadow: 0 0 10px rgba(217, 70, 239, 0.6);
+        }
+
+        .badge.director {
+            border-color: #84ff00;
+            color: #84ff00;
+            text-shadow: 0 0 10px rgba(132, 255, 0, 0.6);
+        }
+
+        .badge.writer {
+            border-color: #ff006e;
+            color: #ff006e;
+            text-shadow: 0 0 10px rgba(255, 0, 110, 0.6);
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 48px;
+            height: 48px;
+            border: 3px solid transparent;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                #00f7ff,
+                #ff006e,
+                #d946ef,
+                #00f7ff
+            );
+            animation: spin 2s linear infinite;
+            margin: 24px 0;
+            box-shadow: 0 0 30px rgba(0, 247, 255, 0.5), inset 0 0 20px rgba(0, 247, 255, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: #6b8cff;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 64px;
+            border-top: 1px solid #00f7ff;
+            color: #6b8cff;
+            font-size: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .search-row {
+                grid-template-columns: 1fr;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container, header {
+                padding: 32px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Crossover Event</h1>
+        <p class="subtitle">> FIND SHARED CAST & CREW BETWEEN TWO PROJECTS</p>
+    </header>
+
+    <div class="container">
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="section-title">Initiate Search Protocol</div>
+
+            <div class="search-row">
+                <div class="input-group">
+                    <label class="input-label">Project A</label>
+                    <input type="text" placeholder="Enter project title...">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Project B</label>
+                    <input type="text" placeholder="Enter project title...">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-primary">Execute Query</button>
+                <button class="btn-secondary">Reset</button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section">
+            <div class="section-title">Connection Matrix Detected</div>
+
+            <!-- Results Category: Cast -->
+            <div class="results-category">
+                <div class="category-title">Cast Members</div>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="person-name">Dominic Monaghan</div>
+                        <div class="role-info">
+                            <strong>Lost:</strong> Charlie Pace<br>
+                            <strong>The Leftovers:</strong> Kevin Garvey
+                        </div>
+                        <div class="role-label">> 2004-2022 (18 years)</div>
+                        <div class="badge cast">CAST</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="person-name">Evangeline Lilly</div>
+                        <div class="role-info">
+                            <strong>Lost:</strong> Kate Austen<br>
+                            <strong>The Leftovers:</strong> Nora Durst
+                        </div>
+                        <div class="role-label">> 2004-2014 (10 years)</div>
+                        <div class="badge cast">CAST</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="person-name">Michael Emerson</div>
+                        <div class="role-info">
+                            <strong>Lost:</strong> Benjamin Linus<br>
+                            <strong>The Leftovers:</strong> Mayor Mitch Danner
+                        </div>
+                        <div class="role-label">> 2006-2017 (11 years)</div>
+                        <div class="badge cast">CAST</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Category: Crew -->
+            <div class="results-category">
+                <div class="category-title">Crew & Production</div>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="person-name">Damon Lindelof</div>
+                        <div class="role-info">
+                            <strong>Lost:</strong> Creator<br>
+                            <strong>The Leftovers:</strong> Creator
+                        </div>
+                        <div class="role-label">> Executive Producer</div>
+                        <div class="badge director">CREATOR</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="person-name">Jeffrey Reiner</div>
+                        <div class="role-info">
+                            <strong>Lost:</strong> Director<br>
+                            <strong>The Leftovers:</strong> Director
+                        </div>
+                        <div class="role-label">> Multiple episodes</div>
+                        <div class="badge director">DIRECTOR</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>> POWERED BY TMDB API | CROSSOVER EVENT v1.0</p>
+    </footer>
+</body>
+</html>
