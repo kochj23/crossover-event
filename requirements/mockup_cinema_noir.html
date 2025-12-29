@@ -760,6 +760,263 @@
             color: var(--silver-muted);
             font-size: 0.8rem;
         }
+
+        /* Recent Comparisons Section */
+        .recent-section {
+            padding: 3rem 0;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .recent-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .recent-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 400;
+            color: var(--silver-bright);
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .recent-header h2::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--gold-brilliant);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--gold-brilliant);
+        }
+
+        .recent-view-all {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--gold-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .recent-view-all:hover {
+            color: var(--gold-brilliant);
+        }
+
+        .recent-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .recent-item {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1rem 1.25rem;
+            background: linear-gradient(145deg, var(--noir-charcoal) 0%, var(--noir-slate) 100%);
+            border: 1px solid var(--noir-shadow);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+        }
+
+        .recent-item:hover {
+            border-color: var(--gold-dark);
+            transform: translateX(8px);
+            box-shadow:
+                0 8px 24px rgba(0, 0, 0, 0.3),
+                0 0 0 1px var(--gold-dark);
+        }
+
+        .recent-rank {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+            width: 2rem;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .recent-item:hover .recent-rank {
+            color: var(--gold-brilliant);
+        }
+
+        .recent-posters {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .recent-poster {
+            width: 45px;
+            height: 68px;
+            border-radius: 3px;
+            overflow: hidden;
+            border: 2px solid var(--noir-shadow);
+            background: var(--noir-slate);
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .recent-poster:first-child {
+            z-index: 2;
+        }
+
+        .recent-poster:last-child {
+            margin-left: -15px;
+            z-index: 1;
+        }
+
+        .recent-item:hover .recent-poster {
+            border-color: var(--gold-muted);
+        }
+
+        .recent-item:hover .recent-poster:first-child {
+            transform: translateX(-4px);
+        }
+
+        .recent-item:hover .recent-poster:last-child {
+            transform: translateX(4px);
+        }
+
+        .recent-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recent-poster-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            color: var(--silver-muted);
+            background: var(--noir-slate);
+        }
+
+        .recent-versus {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--gold-dark);
+            margin: 0 -8px;
+            z-index: 3;
+            background: var(--noir-charcoal);
+            padding: 0.15rem 0.4rem;
+            border-radius: 2px;
+        }
+
+        .recent-titles {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .recent-titles-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .recent-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--silver-bright);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .recent-title-vs {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--gold-dark);
+        }
+
+        .recent-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.35rem;
+            font-size: 0.8rem;
+            color: var(--silver-muted);
+        }
+
+        .recent-connections {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--gold-muted);
+            font-weight: 500;
+        }
+
+        .recent-connections-icon {
+            width: 14px;
+            height: 14px;
+        }
+
+        .recent-time {
+            font-style: italic;
+        }
+
+        .recent-arrow {
+            color: var(--silver-muted);
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .recent-item:hover .recent-arrow {
+            color: var(--gold-brilliant);
+            transform: translateX(4px);
+        }
+
+        @media (max-width: 900px) {
+            .recent-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .recent-item {
+                padding: 0.85rem 1rem;
+                gap: 1rem;
+            }
+
+            .recent-rank {
+                font-size: 1rem;
+                width: 1.5rem;
+            }
+
+            .recent-poster {
+                width: 36px;
+                height: 54px;
+            }
+
+            .recent-poster:last-child {
+                margin-left: -12px;
+            }
+
+            .recent-title {
+                font-size: 0.9rem;
+            }
+
+            .recent-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.25rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -846,6 +1103,366 @@
             <div class="cta-section">
                 <button class="btn-primary">Reveal Connections</button>
                 <button class="btn-secondary">Clear</button>
+            </div>
+        </section>
+
+        <!-- Recent Comparisons Section -->
+        <section class="recent-section">
+            <div class="recent-header">
+                <h2>Recent Comparisons</h2>
+                <a href="#" class="recent-view-all">View all history</a>
+            </div>
+
+            <div class="recent-list">
+                <!-- Item 1 -->
+                <a href="#" class="recent-item">
+                    <span class="recent-rank">1</span>
+                    <div class="recent-posters">
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/rPdtLWNsZmAtoZl9PK7S2wE3qiS.jpg" alt="The Dark Knight">
+                        </div>
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg" alt="Joker">
+                        </div>
+                    </div>
+                    <div class="recent-titles">
+                        <div class="recent-titles-row">
+                            <span class="recent-title">The Dark Knight</span>
+                            <span class="recent-title-vs">vs</span>
+                            <span class="recent-title">Joker</span>
+                        </div>
+                        <div class="recent-meta">
+                            <span class="recent-connections">
+                                <svg class="recent-connections-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                8 connections
+                            </span>
+                            <span class="recent-time">2 hours ago</span>
+                        </div>
+                    </div>
+                    <svg class="recent-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <!-- Item 2 -->
+                <a href="#" class="recent-item">
+                    <span class="recent-rank">2</span>
+                    <div class="recent-posters">
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar">
+                        </div>
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/8IB2e4r4oVhHnANbnm7O3Tj6tF8.jpg" alt="Inception">
+                        </div>
+                    </div>
+                    <div class="recent-titles">
+                        <div class="recent-titles-row">
+                            <span class="recent-title">Interstellar</span>
+                            <span class="recent-title-vs">vs</span>
+                            <span class="recent-title">Inception</span>
+                        </div>
+                        <div class="recent-meta">
+                            <span class="recent-connections">
+                                <svg class="recent-connections-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                24 connections
+                            </span>
+                            <span class="recent-time">5 hours ago</span>
+                        </div>
+                    </div>
+                    <svg class="recent-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <!-- Item 3 -->
+                <a href="#" class="recent-item">
+                    <span class="recent-rank">3</span>
+                    <div class="recent-posters">
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg" alt="Pulp Fiction">
+                        </div>
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/fIE3lAGcZDV1G6XM5KmuWnNsPp1.jpg" alt="Kill Bill">
+                        </div>
+                    </div>
+                    <div class="recent-titles">
+                        <div class="recent-titles-row">
+                            <span class="recent-title">Pulp Fiction</span>
+                            <span class="recent-title-vs">vs</span>
+                            <span class="recent-title">Kill Bill: Vol. 1</span>
+                        </div>
+                        <div class="recent-meta">
+                            <span class="recent-connections">
+                                <svg class="recent-connections-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                15 connections
+                            </span>
+                            <span class="recent-time">Yesterday</span>
+                        </div>
+                    </div>
+                    <svg class="recent-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <!-- Item 4 -->
+                <a href="#" class="recent-item">
+                    <span class="recent-rank">4</span>
+                    <div class="recent-posters">
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg" alt="Fight Club">
+                        </div>
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg" alt="American Psycho">
+                        </div>
+                    </div>
+                    <div class="recent-titles">
+                        <div class="recent-titles-row">
+                            <span class="recent-title">Fight Club</span>
+                            <span class="recent-title-vs">vs</span>
+                            <span class="recent-title">American Psycho</span>
+                        </div>
+                        <div class="recent-meta">
+                            <span class="recent-connections">
+                                <svg class="recent-connections-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                6 connections
+                            </span>
+                            <span class="recent-time">Yesterday</span>
+                        </div>
+                    </div>
+                    <svg class="recent-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <!-- Item 5 -->
+                <a href="#" class="recent-item">
+                    <span class="recent-rank">5</span>
+                    <div class="recent-posters">
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg" alt="The Shawshank Redemption">
+                        </div>
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg" alt="The Green Mile">
+                        </div>
+                    </div>
+                    <div class="recent-titles">
+                        <div class="recent-titles-row">
+                            <span class="recent-title">The Shawshank Redemption</span>
+                            <span class="recent-title-vs">vs</span>
+                            <span class="recent-title">The Green Mile</span>
+                        </div>
+                        <div class="recent-meta">
+                            <span class="recent-connections">
+                                <svg class="recent-connections-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                11 connections
+                            </span>
+                            <span class="recent-time">2 days ago</span>
+                        </div>
+                    </div>
+                    <svg class="recent-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <!-- Item 6 -->
+                <a href="#" class="recent-item">
+                    <span class="recent-rank">6</span>
+                    <div class="recent-posters">
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg" alt="The Matrix">
+                        </div>
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/8c4a8kE7PizaGQQnditMmI1xbRp.jpg" alt="Blade Runner 2049">
+                        </div>
+                    </div>
+                    <div class="recent-titles">
+                        <div class="recent-titles-row">
+                            <span class="recent-title">The Matrix</span>
+                            <span class="recent-title-vs">vs</span>
+                            <span class="recent-title">Blade Runner 2049</span>
+                        </div>
+                        <div class="recent-meta">
+                            <span class="recent-connections">
+                                <svg class="recent-connections-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                9 connections
+                            </span>
+                            <span class="recent-time">2 days ago</span>
+                        </div>
+                    </div>
+                    <svg class="recent-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <!-- Item 7 -->
+                <a href="#" class="recent-item">
+                    <span class="recent-rank">7</span>
+                    <div class="recent-posters">
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/3bhkrj58Vber1pFTJCABhwGnazB.jpg" alt="The Godfather">
+                        </div>
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/9Baumh5J9N1nJUYzNkm0xsgjpwY.jpg" alt="Scarface">
+                        </div>
+                    </div>
+                    <div class="recent-titles">
+                        <div class="recent-titles-row">
+                            <span class="recent-title">The Godfather</span>
+                            <span class="recent-title-vs">vs</span>
+                            <span class="recent-title">Scarface</span>
+                        </div>
+                        <div class="recent-meta">
+                            <span class="recent-connections">
+                                <svg class="recent-connections-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                18 connections
+                            </span>
+                            <span class="recent-time">3 days ago</span>
+                        </div>
+                    </div>
+                    <svg class="recent-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <!-- Item 8 -->
+                <a href="#" class="recent-item">
+                    <span class="recent-rank">8</span>
+                    <div class="recent-posters">
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg" alt="Star Wars">
+                        </div>
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/db32LaOibwEliAmSL2jjDF6oDdj.jpg" alt="Star Trek">
+                        </div>
+                    </div>
+                    <div class="recent-titles">
+                        <div class="recent-titles-row">
+                            <span class="recent-title">Star Wars: A New Hope</span>
+                            <span class="recent-title-vs">vs</span>
+                            <span class="recent-title">Star Trek (2009)</span>
+                        </div>
+                        <div class="recent-meta">
+                            <span class="recent-connections">
+                                <svg class="recent-connections-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                7 connections
+                            </span>
+                            <span class="recent-time">4 days ago</span>
+                        </div>
+                    </div>
+                    <svg class="recent-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <!-- Item 9 -->
+                <a href="#" class="recent-item">
+                    <span class="recent-rank">9</span>
+                    <div class="recent-posters">
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/velWPhVMQeQKcxggNEU8YmIo52R.jpg" alt="Breaking Bad">
+                        </div>
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/ggFHVNu6YYI5L9pCfOacjizRGt.jpg" alt="Better Call Saul">
+                        </div>
+                    </div>
+                    <div class="recent-titles">
+                        <div class="recent-titles-row">
+                            <span class="recent-title">Breaking Bad</span>
+                            <span class="recent-title-vs">vs</span>
+                            <span class="recent-title">Better Call Saul</span>
+                        </div>
+                        <div class="recent-meta">
+                            <span class="recent-connections">
+                                <svg class="recent-connections-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                42 connections
+                            </span>
+                            <span class="recent-time">5 days ago</span>
+                        </div>
+                    </div>
+                    <svg class="recent-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <!-- Item 10 -->
+                <a href="#" class="recent-item">
+                    <span class="recent-rank">10</span>
+                    <div class="recent-posters">
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg" alt="Parasite">
+                        </div>
+                        <div class="recent-poster">
+                            <img src="https://image.tmdb.org/t/p/w92/h4VB6m0RwcicVEZvzftYZyKXs6K.jpg" alt="Oldboy">
+                        </div>
+                    </div>
+                    <div class="recent-titles">
+                        <div class="recent-titles-row">
+                            <span class="recent-title">Parasite</span>
+                            <span class="recent-title-vs">vs</span>
+                            <span class="recent-title">Oldboy</span>
+                        </div>
+                        <div class="recent-meta">
+                            <span class="recent-connections">
+                                <svg class="recent-connections-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                13 connections
+                            </span>
+                            <span class="recent-time">1 week ago</span>
+                        </div>
+                    </div>
+                    <svg class="recent-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
             </div>
         </section>
     </div>

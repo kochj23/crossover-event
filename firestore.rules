@@ -15,5 +15,10 @@ service cloud.firestore {
       allow read;
       // Cloud Functions write (via admin SDK)
     }
+
+    // Allow anyone to read and write recent comparisons
+    match /recentComparisons/{document=**} {
+      allow read, write;
+    }
   }
 }

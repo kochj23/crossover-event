@@ -1,9 +1,11 @@
 import { useState, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import SearchPanel from '../components/SearchPanel'
+import RecentComparisons from '../components/RecentComparisons'
 import LoadingSpinner from '../components/LoadingSpinner'
 import ErrorMessage from '../components/ErrorMessage'
 import { compareProjects } from '../services/cloudFunctions'
+import { saveRecentComparison } from '../services/recentComparisons'
 
 function HomePage() {
   const navigate = useNavigate()
@@ -20,6 +22,18 @@ function HomePage() {
 
     try {
       const comparison = await compareProjects(projectA, projectB)
+
+      // Save to recent comparisons (fire and forget, don't block navigation)
+      const results = comparison.results || {}
+      const connectionCount =
+        (results.cast?.length || 0) +
+        (results.crew?.length || 0) +
+        (results.directors?.length || 0) +
+        (results.writers?.length || 0)
+      saveRecentComparison(projectA, projectB, connectionCount, comparison.id).catch((err) => {
+        console.warn('Failed to save recent comparison:', err)
+      })
+
       navigate(`/comparison/${comparison.id}`)
     } catch (err) {
       console.error('Comparison error:', err)
@@ -64,6 +78,9 @@ function HomePage() {
           </p>
         </div>
       )}
+
+      {/* Recent Comparisons */}
+      {!isLoading && <RecentComparisons />}
     </div>
   )
 }

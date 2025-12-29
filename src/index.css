@@ -500,3 +500,40 @@ body {
   padding: 0.25rem 0.75rem;
   border-radius: 20px;
 }
+
+/* Recent Comparison Item Styles */
+.recent-item {
+  cursor: pointer;
+}
+
+.recent-item:hover {
+  border-color: var(--gold-dark) !important;
+  transform: translateX(8px);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.3),
+    0 0 0 1px var(--gold-dark);
+}
+
+.recent-item:hover .font-display.font-bold {
+  color: var(--gold-brilliant);
+}
+
+.recent-item:hover > svg:last-child {
+  color: var(--gold-brilliant);
+  transform: translateX(4px);
+}
+
+.recent-item:hover .w-10,
+.recent-item:hover .w-11 {
+  border-color: var(--gold-muted) !important;
+}
+
+.recent-item:hover .w-10:first-child,
+.recent-item:hover .w-11:first-child {
+  transform: translateX(-2px);
+}
+
+.recent-item:hover .w-10.-ml-3,
+.recent-item:hover .w-11.-ml-3 {
+  transform: translateX(2px);
+}

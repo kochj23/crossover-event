@@ -499,3 +499,115 @@ function deduplicateById(array) {
     return true
   })
 }
+
+// Get recent comparisons
+export const getRecentComparisons = onRequest(
+  { cors: true },
+  async (req, res) => {
+    if (req.method === 'OPTIONS') {
+      res.set(corsHeaders)
+      res.status(204).send('')
+      return
+    }
+
+    try {
+      const snapshot = await db
+        .collection('recentComparisons')
+        .orderBy('timestamp', 'desc')
+        .limit(10)
+        .get()
+
+      const comparisons = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+        timestamp: doc.data().timestamp?.toDate?.()?.toISOString() || doc.data().timestamp,
+      }))
+
+      res.json(comparisons)
+    } catch (error) {
+      console.error('Get recent comparisons error:', error)
+      res.status(500).json({ error: 'Failed to get recent comparisons' })
+    }
+  }
+)
+
+// Save a recent comparison
+export const saveRecentComparison = onRequest(
+  { cors: true },
+  async (req, res) => {
+    if (req.method === 'OPTIONS') {
+      res.set(corsHeaders)
+      res.status(204).send('')
+      return
+    }
+
+    try {
+      const { projectA, projectB, connectionCount } = req.body
+
+      if (!projectA || !projectB) {
+        res.status(400).json({ error: 'projectA and projectB are required' })
+        return
+      }
+
+      // Generate comparison key (bidirectional - A vs B === B vs A)
+      const keyA = `${projectA.mediaType || projectA.type}-${projectA.id}`
+      const keyB = `${projectB.mediaType || projectB.type}-${projectB.id}`
+      const comparisonKey = [keyA, keyB].sort().join('_vs_')
+
+      // Check for existing comparison
+      const existingQuery = await db
+        .collection('recentComparisons')
+        .where('comparisonKey', '==', comparisonKey)
+        .limit(1)
+        .get()
+
+      if (!existingQuery.empty) {
+        // Update existing comparison
+        const existingDoc = existingQuery.docs[0]
+        await existingDoc.ref.update({
+          connectionCount,
+          timestamp: new Date(),
+        })
+        res.json({
+          id: existingDoc.id,
+          ...existingDoc.data(),
+          connectionCount,
+          timestamp: new Date().toISOString(),
+        })
+        return
+      }
+
+      // Create new comparison
+      const comparisonData = {
+        projectA: {
+          id: projectA.id || projectA.tmdbId,
+          title: projectA.title,
+          posterPath: projectA.posterPath || null,
+          mediaType: projectA.type || projectA.mediaType,
+          year: projectA.releaseDate?.split('-')[0] || null,
+        },
+        projectB: {
+          id: projectB.id || projectB.tmdbId,
+          title: projectB.title,
+          posterPath: projectB.posterPath || null,
+          mediaType: projectB.type || projectB.mediaType,
+          year: projectB.releaseDate?.split('-')[0] || null,
+        },
+        connectionCount,
+        comparisonKey,
+        timestamp: new Date(),
+      }
+
+      const docRef = await db.collection('recentComparisons').add(comparisonData)
+
+      res.json({
+        id: docRef.id,
+        ...comparisonData,
+        timestamp: comparisonData.timestamp.toISOString(),
+      })
+    } catch (error) {
+      console.error('Save recent comparison error:', error)
+      res.status(500).json({ error: 'Failed to save recent comparison' })
+    }
+  }
+)
