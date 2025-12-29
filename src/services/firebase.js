@@ -2,6 +2,10 @@ import { initializeApp } from 'firebase/app'
 import { getFirestore } from 'firebase/firestore'
 
 // Firebase configuration for crossover-event project
+// NOTE: These keys are intentionally public. Firebase client SDK keys are designed
+// to be exposed in client-side code. Security is enforced through Firestore
+// security rules, not by hiding these configuration values.
+// See: https://firebase.google.com/docs/projects/api-keys
 const firebaseConfig = {
   apiKey: 'AIzaSyCfsU47KfCcVoRqFWPZNftSKAwe8RUPRnQ',
   authDomain: 'crossover-event.firebaseapp.com',
