@@ -1,15 +1,19 @@
 function Footer() {
   return (
-    <footer
-      className="text-center py-8 px-14 relative z-[1]"
-      style={{
-        borderTop: '2px solid #8b6f47',
-        color: '#a89f8f',
-        fontSize: '12px',
-        boxShadow: '0 -8px 24px rgba(0, 0, 0, 0.3)',
-      }}
-    >
-      <p>Powered by The Movie Database (TMDB) API</p>
+    <footer className="text-center py-6 px-6 relative z-10">
+      <p className="text-sm" style={{ color: 'var(--silver-muted)' }}>
+        Powered by{' '}
+        <a
+          href="https://www.themoviedb.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="transition-colors hover:underline"
+          style={{ color: 'var(--gold-muted)' }}
+        >
+          The Movie Database (TMDB)
+        </a>
+        {' '}API
+      </p>
     </footer>
   )
 }

@@ -11,39 +11,35 @@ function ErrorMessage({ message, onRetry, onDismiss, type = 'error' }) {
 
   return (
     <div
-      className="relative p-4 rounded"
+      className="relative p-5 rounded"
       style={{
-        backgroundColor: 'rgba(168, 82, 48, 0.1)',
-        border: '1px solid #a85230',
+        background: 'linear-gradient(145deg, var(--noir-charcoal), var(--noir-slate))',
+        border: '1px solid var(--crimson-velvet)',
       }}
     >
       {onDismiss && (
         <button
           onClick={onDismiss}
-          className="absolute top-2 right-2 p-1 rounded transition-colors hover:bg-white/10"
-          style={{ color: '#fef3c7' }}
+          className="absolute top-3 right-3 p-1 rounded transition-colors hover:bg-white/10"
+          style={{ color: 'var(--silver-muted)' }}
           aria-label="Dismiss"
         >
           <X size={16} />
         </button>
       )}
 
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-4">
         <Icon
-          size={20}
-          style={{ color: '#d4af37', flexShrink: 0, marginTop: '2px' }}
+          size={22}
+          style={{ color: 'var(--gold-muted)', flexShrink: 0, marginTop: '2px' }}
         />
         <div className="flex-1">
-          <p style={{ color: '#fef3c7' }}>{message}</p>
+          <p className="font-display" style={{ color: 'var(--silver-bright)' }}>{message}</p>
 
           {onRetry && (
             <button
               onClick={onRetry}
-              className="mt-3 px-4 py-2 rounded text-sm font-display uppercase tracking-wider transition-all hover:scale-105"
-              style={{
-                background: 'linear-gradient(135deg, #d4af37 0%, #f59e0b 100%)',
-                color: '#1a1410',
-              }}
+              className="btn-primary mt-4 text-sm py-2 px-4"
             >
               Try Again
             </button>

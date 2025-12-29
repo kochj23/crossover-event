@@ -1,15 +1,4 @@
 {
-  "indexes": [
-    {
-      "collectionGroup": "comparisons",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "projectAB_hash",
-          "order": "ASCENDING"
-        }
-      ]
-    }
-  ],
+  "indexes": [],
   "fieldOverrides": []
 }

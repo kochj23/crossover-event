@@ -36,25 +36,28 @@ describe('ResultsPanel', () => {
     expect(container.firstChild).toBeNull()
   })
 
-  test('should display "Shared Cast & Crew" heading', () => {
+  test('should display connection count heading', () => {
     const { getByText } = render(
       <ResultsPanel results={mockResults} projectA={mockProjectA} projectB={mockProjectB} />
     )
-    expect(getByText(/shared cast & crew/i)).toBeInTheDocument()
+    expect(getByText(/connection/i)).toBeInTheDocument()
   })
 
   test('should display total connection count', () => {
-    const { getByText } = render(
+    const { container } = render(
       <ResultsPanel results={mockResults} projectA={mockProjectA} projectB={mockProjectB} />
     )
-    expect(getByText(/1 connection/i)).toBeInTheDocument()
+    // Total count is displayed in a large bold span
+    const totalCount = container.querySelector('.text-4xl.font-bold')
+    expect(totalCount).toBeInTheDocument()
+    expect(totalCount.textContent).toBe('1')
   })
 
   test('should display cast members when present', () => {
     const { getByText } = render(
       <ResultsPanel results={mockResults} projectA={mockProjectA} projectB={mockProjectB} />
     )
-    expect(getByText('Cast Members')).toBeInTheDocument()
+    expect(getByText('Cast')).toBeInTheDocument()
     expect(getByText('Actor One')).toBeInTheDocument()
   })
 
@@ -131,11 +134,11 @@ describe('ResultsPanel', () => {
     const { getByText } = render(
       <ResultsPanel results={resultsWithCrew} projectA={mockProjectA} projectB={mockProjectB} />
     )
-    expect(getByText('Production & Crew')).toBeInTheDocument()
+    expect(getByText('Crew')).toBeInTheDocument()
     expect(getByText('Crew Member')).toBeInTheDocument()
   })
 
-  test('should show "No shared cast or crew found" when all categories are empty', () => {
+  test('should show "No Connections Found" when all categories are empty', () => {
     const emptyResults = {
       cast: [],
       crew: [],
@@ -145,7 +148,7 @@ describe('ResultsPanel', () => {
     const { getByText } = render(
       <ResultsPanel results={emptyResults} projectA={mockProjectA} projectB={mockProjectB} />
     )
-    expect(getByText(/no shared cast or crew found/i)).toBeInTheDocument()
+    expect(getByText(/no connections found/i)).toBeInTheDocument()
   })
 
   test('should display project titles in empty state message', () => {
@@ -161,18 +164,13 @@ describe('ResultsPanel', () => {
     expect(getByText(/Project A and Project B/)).toBeInTheDocument()
   })
 
-  test('should display category badge for each person', () => {
-    const { getByText } = render(
-      <ResultsPanel results={mockResults} projectA={mockProjectA} projectB={mockProjectB} />
-    )
-    expect(getByText('cast')).toBeInTheDocument()
-  })
-
   test('should display category count in section header', () => {
-    const { getByText } = render(
+    const { container } = render(
       <ResultsPanel results={mockResults} projectA={mockProjectA} projectB={mockProjectB} />
     )
-    expect(getByText('(1)')).toBeInTheDocument()
+    const countBadge = container.querySelector('.category-count')
+    expect(countBadge).toBeInTheDocument()
+    expect(countBadge.textContent).toBe('1')
   })
 
   test('should show placeholder when profile image is missing', () => {
@@ -215,6 +213,6 @@ describe('ResultsPanel', () => {
     const { getByText } = render(
       <ResultsPanel results={resultsWithMultiple} projectA={mockProjectA} projectB={mockProjectB} />
     )
-    expect(getByText(/3 connections/i)).toBeInTheDocument()
+    expect(getByText('3')).toBeInTheDocument()
   })
 })

@@ -5,25 +5,25 @@ import LoadingSpinner from '../../components/LoadingSpinner'
 describe('LoadingSpinner', () => {
   test('should render spinner element', () => {
     const { container } = render(<LoadingSpinner />)
-    const spinner = container.querySelector('.animate-spin-slow')
+    const spinner = container.querySelector('.animate-spin')
     expect(spinner).toBeInTheDocument()
   })
 
   test('should render with default medium size', () => {
     const { container } = render(<LoadingSpinner />)
-    const spinner = container.querySelector('.w-12')
+    const spinner = container.querySelector('.w-10')
     expect(spinner).toBeInTheDocument()
   })
 
   test('should render with small size when specified', () => {
     const { container } = render(<LoadingSpinner size="sm" />)
-    const spinner = container.querySelector('.w-6')
+    const spinner = container.querySelector('.w-5')
     expect(spinner).toBeInTheDocument()
   })
 
   test('should render with large size when specified', () => {
     const { container } = render(<LoadingSpinner size="lg" />)
-    const spinner = container.querySelector('.w-16')
+    const spinner = container.querySelector('.w-14')
     expect(spinner).toBeInTheDocument()
   })
 

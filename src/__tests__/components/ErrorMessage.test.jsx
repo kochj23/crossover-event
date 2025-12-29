@@ -48,7 +48,7 @@ describe('ErrorMessage', () => {
     )
     // Check that the error container exists
     expect(container.firstChild).toBeInTheDocument()
-    expect(container.firstChild).toHaveClass('p-4')
+    expect(container.firstChild).toHaveClass('p-5')
   })
 
   test('should render with warning type', () => {
@@ -88,7 +88,7 @@ describe('ErrorMessage', () => {
       <ErrorMessage message="Error" />
     )
     const errorBox = container.firstChild
-    expect(errorBox).toHaveClass('p-4')
+    expect(errorBox).toHaveClass('p-5')
     expect(errorBox).toHaveClass('rounded')
   })
 })

@@ -26,7 +26,7 @@ describe('SearchPanel', () => {
 
   test('should render two search input fields', () => {
     const { getAllByPlaceholderText } = render(<SearchPanel {...defaultProps} />)
-    const inputs = getAllByPlaceholderText(/search movie or tv show/i)
+    const inputs = getAllByPlaceholderText(/search film or television/i)
     expect(inputs).toHaveLength(2)
   })
 
@@ -36,9 +36,9 @@ describe('SearchPanel', () => {
     expect(getByText('Project B')).toBeInTheDocument()
   })
 
-  test('should render Compare button', () => {
+  test('should render Reveal Connections button', () => {
     const { getByRole } = render(<SearchPanel {...defaultProps} />)
-    expect(getByRole('button', { name: /compare/i })).toBeInTheDocument()
+    expect(getByRole('button', { name: /reveal connections/i })).toBeInTheDocument()
   })
 
   test('should render Clear button', () => {
@@ -46,29 +46,29 @@ describe('SearchPanel', () => {
     expect(getByText('Clear')).toBeInTheDocument()
   })
 
-  test('should disable Compare button if projectA is null', () => {
+  test('should disable Reveal Connections button if projectA is null', () => {
     const { getByRole } = render(
       <SearchPanel {...defaultProps} projectA={null} projectB={{ id: 1, title: 'Test' }} />
     )
-    const compareBtn = getByRole('button', { name: /compare/i })
+    const compareBtn = getByRole('button', { name: /reveal connections/i })
     expect(compareBtn).toBeDisabled()
   })
 
-  test('should disable Compare button if projectB is null', () => {
+  test('should disable Reveal Connections button if projectB is null', () => {
     const { getByRole } = render(
       <SearchPanel {...defaultProps} projectA={{ id: 1, title: 'Test' }} projectB={null} />
     )
-    const compareBtn = getByRole('button', { name: /compare/i })
+    const compareBtn = getByRole('button', { name: /reveal connections/i })
     expect(compareBtn).toBeDisabled()
   })
 
-  test('should disable Compare button if both projects are null', () => {
+  test('should disable Reveal Connections button if both projects are null', () => {
     const { getByRole } = render(<SearchPanel {...defaultProps} />)
-    const compareBtn = getByRole('button', { name: /compare/i })
+    const compareBtn = getByRole('button', { name: /reveal connections/i })
     expect(compareBtn).toBeDisabled()
   })
 
-  test('should enable Compare button when both projects are selected', () => {
+  test('should enable Reveal Connections button when both projects are selected', () => {
     const { getByRole } = render(
       <SearchPanel
         {...defaultProps}
@@ -76,11 +76,11 @@ describe('SearchPanel', () => {
         projectB={{ id: 2, title: 'Project B' }}
       />
     )
-    const compareBtn = getByRole('button', { name: /compare/i })
+    const compareBtn = getByRole('button', { name: /reveal connections/i })
     expect(compareBtn).not.toBeDisabled()
   })
 
-  test('should call onCompare when Compare button is clicked', () => {
+  test('should call onCompare when Reveal Connections button is clicked', () => {
     const onCompare = vi.fn()
     const { getByRole } = render(
       <SearchPanel
@@ -90,7 +90,7 @@ describe('SearchPanel', () => {
         onCompare={onCompare}
       />
     )
-    fireEvent.click(getByRole('button', { name: /compare/i }))
+    fireEvent.click(getByRole('button', { name: /reveal connections/i }))
     expect(onCompare).toHaveBeenCalledTimes(1)
   })
 
@@ -111,7 +111,7 @@ describe('SearchPanel', () => {
     expect(onProjectBChange).toHaveBeenCalledWith(null)
   })
 
-  test('should show "Comparing..." text when isLoading is true', () => {
+  test('should show "Searching..." text when isLoading is true', () => {
     const { getByRole } = render(
       <SearchPanel
         {...defaultProps}
@@ -120,10 +120,10 @@ describe('SearchPanel', () => {
         isLoading={true}
       />
     )
-    expect(getByRole('button', { name: /comparing/i })).toBeInTheDocument()
+    expect(getByRole('button', { name: /searching/i })).toBeInTheDocument()
   })
 
-  test('should disable Compare button when isLoading is true', () => {
+  test('should disable button when isLoading is true', () => {
     const { getByRole } = render(
       <SearchPanel
         {...defaultProps}
@@ -132,7 +132,7 @@ describe('SearchPanel', () => {
         isLoading={true}
       />
     )
-    const compareBtn = getByRole('button', { name: /comparing/i })
+    const compareBtn = getByRole('button', { name: /searching/i })
     expect(compareBtn).toBeDisabled()
   })
 
@@ -163,7 +163,7 @@ describe('SearchPanel', () => {
 
   test('should update input value when user types', () => {
     const { getAllByPlaceholderText } = render(<SearchPanel {...defaultProps} />)
-    const inputs = getAllByPlaceholderText(/search movie or tv show/i)
+    const inputs = getAllByPlaceholderText(/search film or television/i)
 
     fireEvent.change(inputs[0], { target: { value: 'Breaking Bad' } })
     expect(inputs[0].value).toBe('Breaking Bad')
@@ -175,7 +175,7 @@ describe('SearchPanel', () => {
     ])
 
     const { getAllByPlaceholderText } = render(<SearchPanel {...defaultProps} />)
-    const inputs = getAllByPlaceholderText(/search movie or tv show/i)
+    const inputs = getAllByPlaceholderText(/search film or television/i)
 
     fireEvent.change(inputs[0], { target: { value: 'Breaking Bad' } })
 
@@ -187,7 +187,7 @@ describe('SearchPanel', () => {
 
   test('should not call searchMedia for queries shorter than 2 characters', async () => {
     const { getAllByPlaceholderText } = render(<SearchPanel {...defaultProps} />)
-    const inputs = getAllByPlaceholderText(/search movie or tv show/i)
+    const inputs = getAllByPlaceholderText(/search film or television/i)
 
     fireEvent.change(inputs[0], { target: { value: 'B' } })
 

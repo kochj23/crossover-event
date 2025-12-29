@@ -5,48 +5,57 @@ import LoadingSpinner from './LoadingSpinner'
 
 function SearchPanel({ projectA, projectB, onProjectAChange, onProjectBChange, onCompare, isLoading }) {
   return (
-    <div
-      className="mb-12 animate-fadeIn"
-      style={{ animationDelay: '0.2s' }}
-    >
-      <h2
-        className="font-serif text-3xl font-semibold mb-6 pb-3"
-        style={{
-          color: '#fef3c7',
-          letterSpacing: '0.02em',
-          borderBottom: '2px solid #8b6f47',
-        }}
-      >
-        Find Connections
-      </h2>
+    <section className="animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
+      {/* Section Header */}
+      <div className="text-center mb-10">
+        <h2 className="font-display text-2xl md:text-3xl font-normal tracking-wide"
+          style={{ color: 'var(--silver-bright)' }}
+        >
+          Discover Hidden Connections
+        </h2>
+      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-7 mb-6">
+      {/* Search Panels - Dual Projector Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-6 lg:gap-8 items-start max-w-5xl mx-auto mb-8">
         <SearchInput
           label="Project A"
           value={projectA}
           onChange={onProjectAChange}
-          placeholder="Search movie or TV show..."
+          placeholder="Search film or television..."
+          animationClass="animate-slideInLeft"
         />
+
+        {/* Versus Connector */}
+        <div className="hidden lg:flex flex-col items-center justify-center gap-2 pt-8" style={{ color: 'var(--gold-muted)' }}>
+          <div className="w-[2px] h-10" style={{ background: 'linear-gradient(to bottom, transparent, var(--gold-dark), transparent)' }} />
+          <span className="font-serif text-lg italic">versus</span>
+          <div className="w-[2px] h-10" style={{ background: 'linear-gradient(to bottom, transparent, var(--gold-dark), transparent)' }} />
+        </div>
+
+        {/* Mobile versus */}
+        <div className="flex lg:hidden items-center justify-center gap-4 py-2" style={{ color: 'var(--gold-muted)' }}>
+          <div className="h-[1px] w-12" style={{ background: 'linear-gradient(to right, transparent, var(--gold-dark), transparent)' }} />
+          <span className="font-serif text-base italic">versus</span>
+          <div className="h-[1px] w-12" style={{ background: 'linear-gradient(to right, transparent, var(--gold-dark), transparent)' }} />
+        </div>
+
         <SearchInput
           label="Project B"
           value={projectB}
           onChange={onProjectBChange}
-          placeholder="Search movie or TV show..."
+          placeholder="Search film or television..."
+          animationClass="animate-slideInRight"
         />
       </div>
 
-      <div className="flex gap-3">
+      {/* CTA Buttons */}
+      <div className="flex justify-center gap-4">
         <button
           onClick={onCompare}
           disabled={!projectA || !projectB || isLoading}
-          className="font-display text-sm font-normal tracking-wider uppercase px-7 py-3 rounded transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:scale-[1.04] disabled:hover:scale-100"
-          style={{
-            background: 'linear-gradient(135deg, #d4af37 0%, #f59e0b 100%)',
-            color: '#1a1410',
-            boxShadow: '0 4px 12px rgba(212, 175, 55, 0.25)',
-          }}
+          className="btn-primary"
         >
-          {isLoading ? 'Comparing...' : 'Compare'}
+          {isLoading ? 'Searching...' : 'Reveal Connections'}
         </button>
 
         <button
@@ -54,29 +63,16 @@ function SearchPanel({ projectA, projectB, onProjectAChange, onProjectBChange, o
             onProjectAChange(null)
             onProjectBChange(null)
           }}
-          className="font-display text-sm font-normal tracking-wider uppercase px-7 py-3 rounded transition-all hover:scale-[1.02]"
-          style={{
-            backgroundColor: 'transparent',
-            border: '2px solid #8b6f47',
-            color: '#d4af37',
-          }}
+          className="btn-secondary"
         >
           Clear
         </button>
       </div>
-
-      {/* Selected Projects Display */}
-      {(projectA || projectB) && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
-          {projectA && <ProjectCard project={projectA} onClear={() => onProjectAChange(null)} />}
-          {projectB && <ProjectCard project={projectB} onClear={() => onProjectBChange(null)} />}
-        </div>
-      )}
-    </div>
+    </section>
   )
 }
 
-function SearchInput({ label, value, onChange, placeholder }) {
+function SearchInput({ label, value, onChange, placeholder, animationClass }) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState([])
   const [isSearching, setIsSearching] = useState(false)
@@ -145,20 +141,34 @@ function SearchInput({ label, value, onChange, placeholder }) {
     setShowDropdown(false)
   }
 
-  return (
-    <div className="flex flex-col relative">
-      <label
-        className="text-xs font-semibold tracking-wider uppercase mb-2"
-        style={{ color: '#a89f8f' }}
-      >
-        {label}
-      </label>
+  const handleClear = () => {
+    onChange(null)
+    setQuery('')
+  }
 
+  return (
+    <div className={`search-card ${animationClass}`} style={{ animationDelay: '0.3s' }}>
+      {/* Label with indicator dot */}
+      <div className="flex items-center gap-2 mb-4">
+        <div className="w-2 h-2 rounded-full"
+          style={{
+            background: 'var(--gold-brilliant)',
+            boxShadow: '0 0 10px var(--gold-brilliant)'
+          }}
+        />
+        <label className="text-xs font-semibold tracking-[0.2em] uppercase"
+          style={{ color: 'var(--gold-muted)' }}
+        >
+          {label}
+        </label>
+      </div>
+
+      {/* Search Input */}
       <div className="relative">
         <Search
           size={18}
-          className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-          style={{ color: '#a89f8f' }}
+          className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+          style={{ color: 'var(--silver-muted)' }}
         />
         <input
           ref={inputRef}
@@ -170,77 +180,111 @@ function SearchInput({ label, value, onChange, placeholder }) {
           }}
           onFocus={() => setShowDropdown(true)}
           placeholder={value ? value.title : placeholder}
-          className="w-full pl-10 pr-4 py-3 text-base font-sans rounded transition-all"
-          style={{
-            backgroundColor: '#2a2218',
-            border: '2px solid #8b6f47',
-            color: '#fef3c7',
-          }}
+          className="input-noir"
         />
         {isSearching && (
-          <div className="absolute right-3 top-1/2 -translate-y-1/2">
+          <div className="absolute right-4 top-1/2 -translate-y-1/2">
             <LoadingSpinner size="sm" />
           </div>
         )}
       </div>
 
+      {/* Selected Preview */}
+      {value && (
+        <div className="mt-4 flex gap-3 p-3 rounded"
+          style={{
+            background: 'rgba(0, 0, 0, 0.3)',
+            border: '1px solid var(--noir-shadow)'
+          }}
+        >
+          {value.posterPath ? (
+            <img
+              src={getPosterUrl(value.posterPath, 'w92')}
+              alt={value.title}
+              className="w-14 h-20 object-cover rounded flex-shrink-0"
+              style={{ boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)' }}
+            />
+          ) : (
+            <div className="w-14 h-20 rounded flex items-center justify-center flex-shrink-0"
+              style={{ background: 'var(--noir-slate)' }}
+            >
+              {value.type === 'movie' ? (
+                <Film size={24} style={{ color: 'var(--silver-muted)' }} />
+              ) : (
+                <Tv size={24} style={{ color: 'var(--silver-muted)' }} />
+              )}
+            </div>
+          )}
+          <div className="flex-1 min-w-0">
+            <div className="flex items-start justify-between gap-2">
+              <h4 className="font-display text-base truncate" style={{ color: 'var(--silver-bright)' }}>
+                {value.title}
+              </h4>
+              <button
+                onClick={handleClear}
+                className="p-1 rounded transition-colors hover:bg-white/10 flex-shrink-0"
+                style={{ color: 'var(--silver-muted)' }}
+                aria-label="Clear selection"
+              >
+                <X size={14} />
+              </button>
+            </div>
+            <p className="text-sm" style={{ color: 'var(--silver-muted)' }}>
+              {value.releaseDate && value.releaseDate.split('-')[0]}
+              {' '}&bull;{' '}
+              {value.type === 'movie' ? 'Film' : 'TV Series'}
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Dropdown Results */}
       {showDropdown && (query.length >= 2 || results.length > 0) && (
         <div
           ref={dropdownRef}
-          className="absolute top-full left-0 right-0 mt-1 rounded shadow-2xl z-50 max-h-80 overflow-y-auto"
-          style={{
-            backgroundColor: '#2a2218',
-            border: '1px solid #8b6f47',
-          }}
+          className="dropdown-noir mt-2"
         >
           {error && (
-            <div className="p-3 text-sm" style={{ color: '#a85230' }}>
+            <div className="p-3 text-sm" style={{ color: 'var(--crimson-velvet)' }}>
               {error}
             </div>
           )}
 
           {!error && results.length === 0 && query.length >= 2 && !isSearching && (
-            <div className="p-3 text-sm" style={{ color: '#a89f8f' }}>
+            <div className="p-4 text-sm text-center" style={{ color: 'var(--silver-muted)' }}>
               No results found. Try a different search.
             </div>
           )}
 
-          {results.map((item) => (
+          {results.map((item, index) => (
             <button
               key={`${item.type}-${item.id}`}
               onClick={() => handleSelect(item)}
-              className="w-full flex items-center gap-3 p-3 text-left transition-colors hover:bg-white/5"
+              className="dropdown-item w-full text-left"
+              style={{ animationDelay: `${index * 0.05}s` }}
             >
               {item.posterPath ? (
                 <img
                   src={getPosterUrl(item.posterPath, 'w92')}
                   alt={item.title}
-                  className="w-10 h-14 object-cover rounded"
+                  className="w-10 h-14 object-cover rounded flex-shrink-0"
                 />
               ) : (
-                <div
-                  className="w-10 h-14 rounded flex items-center justify-center"
-                  style={{ backgroundColor: '#3d342a' }}
+                <div className="w-10 h-14 rounded flex items-center justify-center flex-shrink-0"
+                  style={{ background: 'var(--noir-slate)' }}
                 >
                   {item.type === 'movie' ? (
-                    <Film size={20} style={{ color: '#8b6f47' }} />
+                    <Film size={18} style={{ color: 'var(--silver-muted)' }} />
                   ) : (
-                    <Tv size={20} style={{ color: '#8b6f47' }} />
+                    <Tv size={18} style={{ color: 'var(--silver-muted)' }} />
                   )}
                 </div>
               )}
               <div className="flex-1 min-w-0">
-                <div
-                  className="font-serif font-semibold truncate"
-                  style={{ color: '#fef3c7' }}
-                >
+                <div className="font-display text-sm truncate" style={{ color: 'var(--silver-bright)' }}>
                   {item.title}
                 </div>
-                <div
-                  className="text-xs uppercase tracking-wider"
-                  style={{ color: '#a89f8f' }}
-                >
+                <div className="text-xs" style={{ color: 'var(--silver-muted)' }}>
                   {item.type === 'movie' ? 'Film' : 'TV Series'}
                   {item.releaseDate && ` • ${item.releaseDate.split('-')[0]}`}
                 </div>
@@ -249,72 +293,6 @@ function SearchInput({ label, value, onChange, placeholder }) {
           ))}
         </div>
       )}
-    </div>
-  )
-}
-
-function ProjectCard({ project, onClear }) {
-  return (
-    <div
-      className="flex gap-4 p-4 rounded"
-      style={{
-        background: 'linear-gradient(135deg, #2a2218 0%, #3d342a 100%)',
-        border: '1px solid #8b6f47',
-      }}
-    >
-      {project.posterPath ? (
-        <img
-          src={getPosterUrl(project.posterPath)}
-          alt={project.title}
-          className="w-20 h-[120px] object-cover rounded flex-shrink-0"
-          style={{ border: '1px solid #8b6f47' }}
-        />
-      ) : (
-        <div
-          className="w-20 h-[120px] rounded flex items-center justify-center flex-shrink-0"
-          style={{
-            background: 'linear-gradient(135deg, #3d342a 0%, #5a504a 100%)',
-            border: '1px solid #8b6f47',
-          }}
-        >
-          {project.type === 'movie' ? (
-            <Film size={32} style={{ color: '#8b6f47' }} />
-          ) : (
-            <Tv size={32} style={{ color: '#8b6f47' }} />
-          )}
-        </div>
-      )}
-
-      <div className="flex-1 min-w-0">
-        <div className="flex items-start justify-between gap-2">
-          <h3
-            className="font-serif text-base font-semibold truncate"
-            style={{ color: '#fef3c7' }}
-          >
-            {project.title}
-          </h3>
-          <button
-            onClick={onClear}
-            className="p-1 rounded transition-colors hover:bg-white/10 flex-shrink-0"
-            style={{ color: '#a89f8f' }}
-            aria-label="Clear selection"
-          >
-            <X size={16} />
-          </button>
-        </div>
-
-        <div
-          className="text-xs uppercase tracking-wider mb-2"
-          style={{ color: '#a89f8f' }}
-        >
-          {project.type === 'movie' ? 'Film' : 'Television Series'}
-        </div>
-
-        <div className="text-sm" style={{ color: '#ddd6c4' }}>
-          {project.releaseDate && project.releaseDate.split('-')[0]}
-          {project.numberOfSeasons && ` • ${project.numberOfSeasons} Season${project.numberOfSeasons > 1 ? 's' : ''}`}
-        </div>
-      </div>
     </div>
   )
 }

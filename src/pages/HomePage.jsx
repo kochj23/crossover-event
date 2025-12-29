@@ -1,19 +1,14 @@
 import { useState, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import SearchPanel from '../components/SearchPanel'
-import ResultsPanel from '../components/ResultsPanel'
-import FilmStrip from '../components/FilmStrip'
 import LoadingSpinner from '../components/LoadingSpinner'
 import ErrorMessage from '../components/ErrorMessage'
-import ShareButton from '../components/ShareButton'
-import { getMediaCredits } from '../services/cloudFunctions'
-import { compareCredits } from '../utils/compareCredits'
+import { compareProjects } from '../services/cloudFunctions'
 
 function HomePage() {
   const navigate = useNavigate()
   const [projectA, setProjectA] = useState(null)
   const [projectB, setProjectB] = useState(null)
-  const [results, setResults] = useState(null)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
 
@@ -22,36 +17,19 @@ function HomePage() {
 
     setIsLoading(true)
     setError(null)
-    setResults(null)
 
     try {
-      const [creditsA, creditsB] = await Promise.all([
-        getMediaCredits(projectA.id, projectA.type),
-        getMediaCredits(projectB.id, projectB.type),
-      ])
-
-      const comparisonResults = compareCredits(
-        creditsA,
-        creditsB,
-        projectA.title,
-        projectB.title
-      )
-
-      setResults(comparisonResults)
+      const comparison = await compareProjects(projectA, projectB)
+      navigate(`/comparison/${comparison.id}`)
     } catch (err) {
       console.error('Comparison error:', err)
       setError('Something went wrong while comparing. Please try again.')
-    } finally {
       setIsLoading(false)
     }
-  }, [projectA, projectB])
-
-  const shareUrl = results
-    ? `${window.location.origin}/comparison/demo`
-    : null
+  }, [projectA, projectB, navigate])
 
   return (
-    <div className="max-w-[1280px] mx-auto px-7 md:px-14 py-14 relative z-[1]">
+    <div className="py-4">
       {/* Search Section */}
       <SearchPanel
         projectA={projectA}
@@ -62,11 +40,9 @@ function HomePage() {
         isLoading={isLoading}
       />
 
-      <FilmStrip />
-
       {/* Error State */}
       {error && (
-        <div className="mb-8">
+        <div className="mt-8 max-w-xl mx-auto">
           <ErrorMessage
             message={error}
             onRetry={handleCompare}
@@ -78,34 +54,15 @@ function HomePage() {
 
       {/* Loading State */}
       {isLoading && (
-        <div className="py-16 text-center">
-          <LoadingSpinner size="lg" className="mb-4" />
-          <p style={{ color: '#a89f8f' }}>
-            Finding connections between {projectA?.title} and {projectB?.title}...
+        <div className="py-20 text-center animate-fadeIn">
+          <LoadingSpinner size="lg" className="mb-6" />
+          <p className="font-serif text-lg italic" style={{ color: 'var(--silver-muted)' }}>
+            Searching for connections...
+          </p>
+          <p className="text-sm mt-2" style={{ color: 'var(--silver-muted)', opacity: 0.7 }}>
+            {projectA?.title} & {projectB?.title}
           </p>
         </div>
-      )}
-
-      {/* Results Section */}
-      {results && !isLoading && (
-        <>
-          {/* Share Button */}
-          <div className="mb-6 flex justify-end">
-            <ShareButton
-              url={shareUrl}
-              projectATitle={projectA?.title}
-              projectBTitle={projectB?.title}
-            />
-          </div>
-
-          <ResultsPanel
-            results={results}
-            projectA={projectA}
-            projectB={projectB}
-          />
-
-          <FilmStrip className="mt-12" />
-        </>
       )}
     </div>
   )
